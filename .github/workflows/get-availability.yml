@@ -13,19 +13,19 @@ jobs:
     steps:
       - name: Install required HTML parsing libraries
         run: sudo apt-get install -y python3-lxml
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Poetry
         run: pipx install poetry
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
-          python-version: 3.9
+          python-version: 3.15
           cache: "poetry"
       - name: Install Python dependencies
         run: poetry install --no-root
       - name: Run scraper
         run: poetry run data/get_availability.py
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
