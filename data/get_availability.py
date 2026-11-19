@@ -406,10 +406,13 @@ def get_campsite_metadata(campsite_id):
     ]
 
     campsite_url = f"https://www.recreation.gov/api/camps/campsites/{campsite_id}"
-    data = get_json_rate_limited(campsite_url, headers=config.FAKE_USER_AGENT_HEADER)[
-        "campsite"
-    ]
-    return {k: v for k, v in data.items() if k in fields_to_fetch}
+    data = get_json_rate_limited(campsite_url, headers=config.FAKE_USER_AGENT_HEADER)
+
+    if "campsite" not in data:
+        logger.error(f"Full response: {data}")
+        raise ValueError(f"Campsite data not found for campsite ID {campsite_id}")
+
+    return {k: v for k, v in data["campsite"].items() if k in fields_to_fetch}
 
 
 if __name__ == "__main__":
